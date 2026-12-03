@@ -1,0 +1,88 @@
+{
+	"geode": "6.1.0",
+	"gd": {
+		"win": "2.2091",
+		"android": "2.2091",
+		"mac": "2.2091",
+		"ios": "2.2091"
+	},
+	"dependencies": {
+		"geode.node-ids": ">=v1.20.0"
+	},
+	"version": "v1.0.0",
+	"id": "internalrecorder.gd-recorder",
+	"name": "Internal Recorder",
+	"developer": "InternalRecorder",
+	"description": "Quay video + âm thanh nội bộ siêu nhẹ (PBO + FFmpeg pipe, RAM cố định).",
+	"tags": ["utility", "performance"],
+	"settings": {
+		"auto-record": {
+			"type": "bool",
+			"name": "Tự động quay",
+			"description": "Tự động bắt đầu quay khi vào level.",
+			"default": true
+		},
+		"record-current-attempt-only": {
+			"type": "bool",
+			"name": "Chỉ quay lần thử hiện tại",
+			"description": "Mỗi lần chết/reset sẽ bỏ video cũ và quay lại từ đầu, giúp không tốn dung lượng ổ cứng.",
+			"default": true
+		},
+		"record-audio": {
+			"type": "bool",
+			"name": "Thu âm thanh game",
+			"description": "Thu âm thanh nội bộ (FMOD master bus). Nếu lỗi sẽ tự chuyển sang quay chỉ video.",
+			"default": true
+		},
+		"fps": {
+			"type": "int",
+			"name": "FPS video",
+			"description": "FPS của video xuất ra. Game chạy nhanh hơn thì frame thừa sẽ được bỏ qua đúng nhịp.",
+			"default": 60,
+			"min": 30,
+			"max": 240
+		},
+		"encoder": {
+			"type": "string",
+			"name": "Encoder",
+			"description": "libx264 (CPU), h264_nvenc (NVIDIA), h264_amf (AMD), h264_qsv (Intel).",
+			"default": "libx264",
+			"one-of": ["libx264", "h264_nvenc", "h264_amf", "h264_qsv"]
+		},
+		"crf": {
+			"type": "int",
+			"name": "Chất lượng (CRF/CQ)",
+			"description": "Càng thấp chất lượng càng cao nhưng file càng nặng. Áp dụng tương ứng cho từng encoder.",
+			"default": 20,
+			"min": 12,
+			"max": 32
+		},
+		"ffmpeg-path": {
+			"type": "file",
+			"name": "Đường dẫn FFmpeg",
+			"description": "File ffmpeg.exe. Để trống tên mặc định thì mod tìm trong thư mục save/config của mod, cạnh GeometryDash.exe và trong PATH.",
+			"default": "ffmpeg.exe",
+			"control": {
+				"dialog": "open",
+				"filters": [
+					{
+						"files": ["*.exe"],
+						"description": "FFmpeg executable"
+					}
+				]
+			}
+		},
+		"show-indicator": {
+			"type": "bool",
+			"name": "Hiện chỉ báo REC",
+			"description": "Hiện huy hiệu REC ở góc trên trái (sẽ xuất hiện trong video; tắt đi nếu muốn video sạch).",
+			"default": true
+		},
+		"keep-temp-file": {
+			"type": "bool",
+			"name": "Giữ file tạm",
+			"description": "Không xóa temp_recording.mp4 khi thoát level hoặc sau khi xuất.",
+			"default": false
+		}
+	}
+}
