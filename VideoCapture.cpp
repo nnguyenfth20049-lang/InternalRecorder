@@ -188,7 +188,7 @@ bool VideoCapture::launchProcess(RecorderConfig const& cfg, std::filesystem::pat
     if (logH != INVALID_HANDLE_VALUE) CloseHandle(logH);
 
     if (!ok) {
-        log::error("VideoCapture: không chạy được FFmpeg '{}' (lỗi {})", utils::string::pathToString(ffmpeg), createErr);
+        log::error("VideoCapture: không chạy được FFmpeg '{}' (lỗi {})", ffmpeg.string(), createErr);
         CloseHandle(inWrite);
         if (audioPipe != INVALID_HANDLE_VALUE) CloseHandle(audioPipe);
         return false;
