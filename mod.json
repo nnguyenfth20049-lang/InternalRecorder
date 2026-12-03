@@ -58,19 +58,10 @@
 			"max": 32
 		},
 		"ffmpeg-path": {
-			"type": "file",
+			"type": "string",
 			"name": "Đường dẫn FFmpeg",
-			"description": "File ffmpeg.exe. Để trống tên mặc định thì mod tìm trong thư mục save/config của mod, cạnh GeometryDash.exe và trong PATH.",
-			"default": "ffmpeg.exe",
-			"control": {
-				"dialog": "open",
-				"filters": [
-					{
-						"files": ["*.exe"],
-						"description": "FFmpeg executable"
-					}
-				]
-			}
+			"description": "Đường dẫn đầy đủ tới ffmpeg.exe, ví dụ C:\\ffmpeg\\bin\\ffmpeg.exe. Để mặc định thì mod tìm ffmpeg.exe cạnh GeometryDash.exe và trong PATH.",
+			"default": "ffmpeg.exe"
 		},
 		"show-indicator": {
 			"type": "bool",
