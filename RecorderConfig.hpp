@@ -26,7 +26,7 @@ struct RecorderConfig {
         c.fps = static_cast<int>(std::clamp<int64_t>(mod->getSettingValue<int64_t>("fps"), 30, 240));
         c.encoder = mod->getSettingValue<std::string>("encoder");
         c.crf = static_cast<int>(std::clamp<int64_t>(mod->getSettingValue<int64_t>("crf"), 12, 32));
-        c.ffmpegPath = mod->getSettingValue<std::filesystem::path>("ffmpeg-path");
+        c.ffmpegPath = std::filesystem::path(mod->getSettingValue<std::string>("ffmpeg-path"));
         c.showIndicator = mod->getSettingValue<bool>("show-indicator");
         c.keepTemp = mod->getSettingValue<bool>("keep-temp-file");
         return c;
