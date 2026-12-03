@@ -29,7 +29,8 @@ namespace {
         if (configured.is_absolute() && fsx::exists(configured)) return configured;
         auto* mod = Mod::get();
         for (auto const& dir : {mod->getSaveDir(), mod->getConfigDir()}) {
-            std::filesystem::path candidate = dir; candidate /= configured;
+            std::filesystem::path candidate = dir;
+            candidate /= configured;
             if (fsx::exists(candidate)) return candidate;
         }
         return configured; // CreateProcess sẽ tìm trong thư mục exe game và PATH
